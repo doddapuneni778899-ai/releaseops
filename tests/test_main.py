@@ -22,3 +22,11 @@ def test_version_endpoint():
     response = client.get("/version")
     assert response.status_code == 200
     assert response.json() == {"version": "0.1.0"}
+
+
+def test_inventory_endpoint():
+    response = client.get("/inventory")
+    assert response.status_code == 200
+    data = response.json()
+    assert len(data["items"]) == 3
+    assert data["items"][0]["name"] == "Laptop"
