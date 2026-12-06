@@ -18,3 +18,14 @@ def health():
 @app.get("/version")
 def version():
     return {"version": VERSION}
+
+# Inventory API
+@app.get("/inventory")
+def inventory():
+    return {
+        "items": [
+            {"id": 1, "name": "Laptop", "quantity": 10},
+            {"id": 2, "name": "Monitor", "quantity": 20},
+            {"id": 3, "name": "Keyboard", "quantity": 15}
+        ]
+    }
